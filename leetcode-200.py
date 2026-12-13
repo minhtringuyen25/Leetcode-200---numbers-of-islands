@@ -95,7 +95,7 @@ def dem_so_dao(quan_dao):
         # Bước 1: tìm các vgd của hàng đang xét
         for vgd in tim_vgd(hang):
  
-            # B2.a: tìm các thdd KHÁC NHAU ở hàng trước mà vgd này trùng
+            # Bước 2.1: tìm các thdd KHÁC NHAU ở hàng trước mà vgd này trùng
             # (dùng set để mỗi tên thdd chỉ được tính một lần)
             nhan_trung = set()#nhãn trùng
             for v in thdd_truoc:
@@ -110,7 +110,7 @@ def dem_so_dao(quan_dao):
             # k == 0 không trung thdd-tổ hợp dải đất nào ,tức sẽ tạo tổ hợp mới
             # k == 1 , thdd mới thay cho tổ hợp trước bị trùng
             # k == n ,tức n thdd hợp lại thành 1 thdd mới ví dụ: 36,18,9
-            # B2.b: xử lý theo k
+            # Bước 2.2: xử lý theo k
             if k == 0:
                 # Không trùng thdd nào: tạo thdd mới, đó là một đảo mới
                 vgd["nhan"] = nhan_moi
@@ -137,9 +137,9 @@ def dem_so_dao(quan_dao):
             # Xếp vgd này vào danh sách của hàng đang xét
             thdd_nay.append(vgd)
  
-        # B3: xét xong cả hàng, cập nhật "hàng trước" cho vòng lặp kế tiếp
+        # bước3: xét xong cả hàng, cập nhật "hàng trước" cho vòng lặp kế tiếp
         thdd_truoc = thdd_nay
  
-    # B4: hết ma trận, so_dao là số đảo
+    # Bước4: hết ma trận, so_dao là số đảo
     return so_dao
 print("Số đảo:", dem_so_dao(quan_dao))
